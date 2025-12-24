@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>技术展示 - ZhaoXinYu</title>
+	<style>
+		:root {
+			--bg: #f3f5fb;
+			--bg-soft: #ffffff;
+			--accent: #ff7b5c;
+			--accent-soft: rgba(255, 123, 92, 0.18);
+			--text-main: #122033;
+			--text-sub: #6b7a92;
+		}
+		*{box-sizing:border-box;margin:0;padding:0}
+		body{
+			font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+			background:radial-gradient(circle at top,#d9e1f3 0,var(--bg)45%,#c8d1e3 100%);
+			color:var(--text-main);
+			min-height:100vh;
+			display:flex;
+			justify-content:center;
+		}
+		.page{width:100%;max-width:1320px;padding:24px 24px 60px}
+
+		/* 导航栏 */
+		.top-nav{
+			height:56px;
+			display:flex;
+			align-items:center;
+			justify-content:space-between;
+			padding:0 24px;
+			border-radius:999px;
+			background:linear-gradient(135deg,#ffffff,#e8edf6);
+			border:1px solid rgba(15,27,47,0.06);
+			box-shadow:0 18px 40px rgba(20,40,80,0.12);
+			backdrop-filter:blur(18px);
+			position:sticky;
+			top:16px;
+			z-index:50;
+		}
+		.nav-left{display:flex;align-items:center;gap:10px}
+		.logo-dot{
+			width:26px;
+			height:26px;
+			border-radius:50%;
+			background:radial-gradient(circle at 30% 25%,#ffe0cf,#ff8f70);
+			box-shadow:0 0 16px rgba(255,143,112,0.6);
+		}
+		.nav-title{font-weight:600;font-size:16px;color:#1b2840}
+		.nav-center{display:flex;gap:28px;font-size:14px}
+		.nav-link{
+			position:relative;
+			color:var(--text-sub);
+			text-decoration:none;
+			padding:4px 2px 6px;
+			transition:color .2s;
+		}
+		.nav-link:hover{color:var(--text-main)}
+		.nav-link.active{color:var(--text-main);font-weight:600}
+		.nav-link.active::after{
+			content:"";
+			position:absolute;
+			left:50%;
+			transform:translateX(-50%);
+			bottom:-8px;
+			width:40px;
+			height:3px;
+			border-radius:999px;
+			background:var(--accent);
+			box-shadow:0 0 14px rgba(255,143,112,0.5);
+		}
+		.nav-right{display:flex;align-items:center;gap:16px}
+		.icon-btn{
+			width:30px;
+			height:30px;
+			border-radius:50%;
+			border:1px solid rgba(20,40,80,0.12);
+			display:inline-flex;
+			align-items:center;
+			justify-content:center;
+			background:#fff;
+			color:var(--text-sub);
+			cursor:pointer;
+			transition:all .2s;
+		}
+		.icon-btn:hover{
+			color:var(--accent);
+			border-color:var(--accent-soft);
+			transform:translateY(-1px);
+		}
+
+		/* 主内容区 */
+		.layout{margin-top:32px}
+		
+		/* 统一大底板 - 包含Hero和内容区 */
+		.tech-board{
+			background:linear-gradient(145deg,#fff,#f5f6fb);
+			border-radius:22px;
+			border:1px solid rgba(15,27,47,0.06);
+			box-shadow:0 14px 40px rgba(20,40,80,0.12);
+			overflow:hidden;
+		}
+		
+		/* Hero区域 - 作为底板顶部 */
+		.tech-hero{
+			text-align:center;
+			padding:40px 40px 36px;
+			position:relative;
+		}
+		
+		/* Hero底部分割线 */
+		.tech-hero::after{
+			content:"";
+			position:absolute;
+			bottom:0;
+			left:50%;
+			transform:translateX(-50%);
+			width:90%;
+			height:1px;
+			background:linear-gradient(90deg, transparent, rgba(15,27,47,0.08), transparent);
+		}
+		
+		.hero-title{
+			font-size:36px;
+			font-weight:700;
+			color:var(--text-main);
+			margin-bottom:16px;
+			letter-spacing:0.02em;
+		}
+		.hero-subtitle{
+			font-size:15px;
+			color:var(--text-sub);
+			letter-spacing:0.22em;
+			text-transform:uppercase;
+			margin-bottom:20px;
+		}
+		.hero-line{
+			width:80px;
+			height:3px;
+			border-radius:999px;
+			background:linear-gradient(90deg, transparent, var(--accent), transparent);
+			margin:0 auto;
+			box-shadow:0 0 10px rgba(255,123,92,0.3);
+		}
+
+		/* 内容区域 - 作为底板主体 */
+		.tech-body{
+			padding:32px 36px 36px;
+		}
+		
+		/* 技能卡片 */
+		.section{margin-top:0}
+		
+		/* 底板内section之间的分割 */
+		.tech-body .section + .section{
+			border-top:1px solid rgba(15,27,47,0.06);
+			padding-top:32px;
+			margin-top:32px;
+		}
+		
+		.section-title{font-size:24px;font-weight:700;margin-bottom:24px;letter-spacing:0.01em}
+		.skills{
+			display:grid;
+			grid-template-columns:1fr;
+			gap:20px;
+		}
+		.skill-card{
+			background:#fff;
+			border-radius:20px;
+			padding:28px;
+			border:1px solid rgba(15,27,47,0.06);
+			box-shadow:0 10px 26px rgba(20,40,80,0.08);
+			transition:all .3s ease;
+		}
+		.skill-card:hover{
+			transform:translateY(-4px);
+			box-shadow:0 18px 40px rgba(20,40,80,0.14);
+		}
+		.skill-title{font-size:18px;font-weight:700;margin-bottom:10px}
+		.skill-desc{font-size:14px;color:var(--text-sub);line-height:1.7}
+
+		/* 轮播卡片样式 */
+		.carousel-card{
+			min-height:480px;
+			display:flex;
+			flex-direction:column;
+			width:100%;
+			max-width:100%;
+		}
+		.carousel-header{
+			text-align:center;
+			margin-bottom:32px;
+		}
+		.carousel-title{
+			font-size:22px;
+			font-weight:700;
+			color:var(--text-main);
+			margin-bottom:8px;
+		}
+		.carousel-subtitle{
+			font-size:14px;
+			color:var(--text-sub);
+			letter-spacing:0.1em;
+		}
+		
+		/* 3D轮播舞台 - 居中且防溢出 */
+		.carousel-stage{
+			flex:1;
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			perspective:1400px;
+			position:relative;
+			overflow:hidden;
+			width:100%;
+			padding:20px;
+		}
+		.carousel-container{
+			width:320px;
+			height:320px;
+			position:relative;
+			transform-style:preserve-3d;
+			transition:transform 1s ease-out;
+		}
+		
+		/* 7张图片环形排列 */
+		.carousel-img{
+			position:absolute;
+			width:160px;
+			height:200px;
+			object-fit:cover;
+			border-radius:12px;
+			box-shadow:0 8px 24px rgba(20,40,80,0.15);
+			border:3px solid #fff;
+			transition:all 0.3s ease;
+			cursor:pointer;
+			left:50%;
+			top:50%;
+			margin-left:-80px;
+			margin-top:-100px;
+		}
+		
+		/* hover单张图片效果 */
+		.carousel-img:hover{
+			transform:scale(1.15) translateZ(30px);
+			box-shadow:0 12px 36px rgba(255,123,92,0.4),
+			           0 0 0 4px var(--accent-soft);
+			z-index:10;
+		}
+		
+		/* 图片预览Modal */
+		.preview-modal{
+			display:none;
+			position:fixed;
+			top:0;
+			left:0;
+			right:0;
+			bottom:0;
+			background:rgba(10,18,33,0.85);
+			backdrop-filter:blur(8px);
+			z-index:9999;
+			align-items:center;
+			justify-content:center;
+			padding:20px;
+		}
+		.preview-modal.active{
+			display:flex;
+		}
+		.preview-content{
+			max-width:90vw;
+			max-height:90vh;
+			position:relative;
+		}
+		.preview-img{
+			max-width:100%;
+			max-height:90vh;
+			border-radius:16px;
+			box-shadow:0 20px 60px rgba(0,0,0,0.5);
+		}
+		.preview-close{
+			position:absolute;
+			top:-40px;
+			right:0;
+			background:#fff;
+			border:none;
+			width:36px;
+			height:36px;
+			border-radius:50%;
+			cursor:pointer;
+			font-size:20px;
+			color:var(--text-main);
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			transition:all 0.2s;
+		}
+		.preview-close:hover{
+			background:var(--accent);
+			color:#fff;
+			transform:scale(1.1);
+		}
+		
+		/* 减少动画偏好支持 */
+		@media (prefers-reduced-motion: reduce){
+			.carousel-container{
+				transition:none;
+			}
+			.carousel-img{
+				transition:none;
+			}
+		}
+
+		/* 项目卡片 */
+		.projects{
+			display:grid;
+			grid-template-columns:repeat(2,minmax(0,1fr));
+			gap:20px;
+		}
+		.project-card{
+			background:#fff;
+			border-radius:20px;
+			padding:28px;
+			border:1px solid rgba(15,27,47,0.06);
+			box-shadow:0 10px 26px rgba(20,40,80,0.08);
+			transition:all .3s ease;
+		}
+		.project-card:hover{
+			transform:translateY(-4px);
+			box-shadow:0 18px 40px rgba(20,40,80,0.14);
+		}
+		.project-title{font-size:18px;font-weight:700;margin-bottom:12px}
+		.project-tags{
+			display:flex;
+			gap:8px;
+			flex-wrap:wrap;
+			margin-bottom:14px;
+		}
+		.project-tag{
+			padding:5px 12px;
+			border-radius:12px;
+			background:var(--accent-soft);
+			color:var(--accent);
+			font-size:12px;
+			font-weight:500;
+		}
+		.project-desc{
+			color:var(--text-sub);
+			font-size:14px;
+			line-height:1.7;
+			margin-bottom:16px;
+		}
+		.project-link{
+			display:inline-block;
+			padding:8px 18px;
+			border-radius:10px;
+			background:var(--accent);
+			color:#fff;
+			text-decoration:none;
+			font-size:13px;
+			transition:all .2s;
+		}
+		.project-link:hover{
+			background:#ff6a48;
+			box-shadow:0 4px 12px rgba(255,123,92,0.3);
+		}
+
+		/* 代码片段 */
+		.code-section{
+			display:grid;
+			grid-template-columns:repeat(2,minmax(0,1fr));
+			gap:20px;
+		}
+		.code-card{
+			background:#fff;
+			border-radius:20px;
+			padding:24px;
+			border:1px solid rgba(15,27,47,0.06);
+			box-shadow:0 10px 26px rgba(20,40,80,0.08);
+		}
+		.code-title{font-size:16px;font-weight:700;margin-bottom:14px}
+		pre{
+			background:#0b1220;
+			color:#e6eef8;
+			padding:18px;
+			border-radius:12px;
+			overflow:auto;
+			font-size:13px;
+			line-height:1.7;
+			margin:0;
+		}
+		pre code{font-family:'Consolas','Monaco','Courier New',monospace}
+
+		/* 响应式 */
+		@media(max-width:1199px){
+			.skills{grid-template-columns:1fr}
+			.code-section{grid-template-columns:1fr}
+		}
+		@media(max-width:767px){
+			.page{padding:16px 16px 40px}
+			.top-nav{padding:0 16px;height:50px}
+			.nav-center{display:none}
+			.layout{margin-top:20px}
+			.tech-board{border-radius:20px}
+			.tech-hero{padding:32px 24px 28px}
+			.hero-title{font-size:26px}
+			.hero-subtitle{font-size:13px}
+			.tech-body{
+				padding:24px 20px 28px;
+			}
+			.tech-body .section + .section{
+				padding-top:24px;
+				margin-top:24px;
+			}
+			.skills{grid-template-columns:1fr;gap:16px}
+			.projects{grid-template-columns:1fr}
+			.skill-card,.project-card,.code-card{padding:20px}
+			.section-title{font-size:20px}
+			
+			/* 移动端轮播优化 */
+			.carousel-card{
+				min-height:380px;
+			}
+			.carousel-stage{
+				perspective:1000px;
+				padding:10px;
+			}
+			.carousel-container{
+				width:240px;
+				height:240px;
+			}
+			.carousel-img{
+				width:130px;
+				height:160px;
+				margin-left:-65px;
+				margin-top:-80px;
+			}
+		}
+	</style>
+</head>
+<body>
+	<div class="page">
+		<header class="top-nav">
+			<div class="nav-left">
+				<div class="logo-dot"></div>
+				<div class="nav-title">ZhaoXinYu · 技术展示</div>
+			</div>
+
+			<nav class="nav-center">
+				<a href="/index.html#home" class="nav-link">信息简介</a>
+				<a href="background.html" class="nav-link">教育背景</a>
+				<a href="experience.html" class="nav-link">项目简历</a>
+				<a href="award.html" class="nav-link">获奖情况</a>
+				<a href="#tech" class="nav-link active">技术展示</a>
+				<a href="relate.html" class="nav-link">联系我</a>
+			</nav>
+
+			<div class="nav-right">
+				<button class="icon-btn" title="GitHub">🐱</button>
+				<button class="icon-btn" title="邮件">✉️</button>
+			</div>
+		</header>
+
+		<main class="layout">
+			<!-- 统一大底板 -->
+			<div class="tech-board" id="tech">
+				<!-- Hero区域 - 标题部分 -->
+				<div class="tech-hero">
+					<h1 class="hero-title">技术能力展示</h1>
+					<div class="hero-subtitle">TECHNICAL CAPABILITIES</div>
+					<div class="hero-line"></div>
+				</div>
+
+				<!-- 内容区域 - 主体部分 -->
+				<div class="tech-body">
+					<!-- 核心技能 -->
+					<section class="section">
+						<h2 class="section-title">核心技能</h2>
+						<div class="skills">
+							<!-- 卡片1：七图环形轮播 - 奖项展示 -->
+							<div class="skill-card carousel-card">
+								<div class="carousel-header">
+									<div class="carousel-title">奖项展示（7项）</div>
+								</div>
+								<div class="carousel-stage" id="carouselStage">
+									<div class="carousel-container" id="carouselContainer">
+										<!-- 7张奖项照片 - 只需替换src即可 -->
+										<img src="../images/gold.jpg" alt="奖项1：金奖" class="carousel-img" data-index="0">
+										<img src="../images/sanwei.jpg" alt="奖项2：三维建模奖" class="carousel-img" data-index="1">
+										<img src="../images/sheji.jpg" alt="奖项3：设计奖" class="carousel-img" data-index="2">
+										<img src="../images/sanhao.jpg" alt="奖项4：生物科技奖" class="carousel-img" data-index="3">
+										<img src="../images/shujuyaosu.jpg" alt="奖项5：数据要素奖" class="carousel-img" data-index="4">
+										<img src="../images/math.jpg" alt="奖项6：数学建模奖" class="carousel-img" data-index="5">
+										<img src="../images/chuangxin.jpg" alt="奖项7：创新杯" class="carousel-img" data-index="6">
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+			<!-- 项目经历 -->
+			<section class="section">
+				<h2 class="section-title">技术项目</h2>
+				<div class="projects">
+					<div class="project-card">
+						<div class="project-title">用户留存与分群分析</div>
+						<div class="project-tags">
+							<span class="project-tag">SQL</span>
+							<span class="project-tag">指标体系</span>
+							<span class="project-tag">数据分析</span>
+						</div>
+						<div class="project-desc">
+							基于用户行为数据构建留存分析模型，计算 N 日留存率，并通过 RFM 模型进行用户分群，为精准营销提供数据支持。查询性能优化后耗时降低 35%。
+						</div>	
+					</div>
+
+					<div class="project-card">
+						<div class="project-title">订单数据 ETL 管道</div>
+						<div class="project-tags">
+							<span class="project-tag">Python</span>
+							<span class="project-tag">Pandas</span>
+							<span class="project-tag">ETL</span>
+						</div>
+						<div class="project-desc">
+							设计自动化 ETL 流程，从多源数据库抽取订单数据，进行清洗、转换与聚合，最终加载至数据仓库。处理速度达 10 万条/分钟，节省人工处理时间 2 小时/天。
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-title">可视化数据看板</div>
+						<div class="project-tags">
+							<span class="project-tag">ECharts</span>
+							<span class="project-tag">可视化</span>
+							<span class="project-tag">Python</span>
+						</div>
+						<div class="project-desc">
+							使用 ECharts 构建交互式数据看板，展示核心业务指标（GMV、用户增长、转化漏斗）。支持时间维度切换，图表响应速度小于 200ms。
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-title">用户流失预测模型</div>
+						<div class="project-tags">
+							<span class="project-tag">机器学习</span>
+							<span class="project-tag">Python</span>
+							<span class="project-tag">sklearn</span>
+						</div>
+						<div class="project-desc">
+							基于用户行为特征训练随机森林分类模型，预测用户流失概率。模型准确率达 87%，AUC 为 0.91，通过特征重要性分析识别关键影响因素。
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- 代码片段 -->
+			<section class="section">
+				<h2 class="section-title">代码示例</h2>
+				<div class="code-section">
+					<div class="code-card">
+						<div class="code-title">Python 数据处理</div>
+						<pre><code>import pandas as pd
+
+# 读取订单数据
+df = pd.read_csv('orders.csv')
+
+# 用户维度聚合
+summary = df.groupby('user_id').agg({
+    'order_amount': 'sum',
+    'order_id': 'nunique',
+    'order_date': 'max'
+}).rename(columns={
+    'order_amount': 'total_amount',
+    'order_id': 'order_count',
+    'order_date': 'last_order_date'
+})
+
+print(summary.head())</code></pre>
+					</div>
+
+					<div class="code-card">
+						<div class="code-title">SQL 留存分析</div>
+						<pre><code>-- 用户留存分析（N 日留存）
+WITH first_active AS (
+    SELECT 
+        user_id,
+        MIN(DATE(event_time)) AS first_date
+    FROM user_events
+    GROUP BY user_id
+),
+retention AS (
+    SELECT 
+        f.user_id,
+        f.first_date,
+        DATEDIFF(DATE(e.event_time), 
+                 f.first_date) AS day_diff
+    FROM first_active f
+    JOIN user_events e 
+      ON f.user_id = e.user_id
+)
+SELECT 
+    day_diff,
+    COUNT(DISTINCT user_id) AS users
+FROM retention
+WHERE day_diff IN (1, 3, 7, 14, 30)
+GROUP BY day_diff
+ORDER BY day_diff;</code></pre>
+					</div>
+				</div>
+			</section>
+				</div>
+			</div>
+		</main>
+	</div>
+
+	<!-- 图片预览Modal -->
+	<div class="preview-modal" id="previewModal">
+		<div class="preview-content">
+			<button class="preview-close" id="closePreview" aria-label="关闭预览">×</button>
+			<img src="" alt="奖项预览" class="preview-img" id="previewImg">
+		</div>
+	</div>
+
+	<script>
+		// 3D环形轮播控制
+		(function(){
+			const container = document.getElementById('carouselContainer');
+			const images = document.querySelectorAll('.carousel-img');
+			const stage = document.getElementById('carouselStage');
+			const modal = document.getElementById('previewModal');
+			const previewImg = document.getElementById('previewImg');
+			const closeBtn = document.getElementById('closePreview');
+			
+			if(!container || images.length === 0) return;
+			
+			const totalImages = images.length;
+			const angleStep = 360 / totalImages;
+			const radius = 200; // 环形半径
+			
+			let currentAngle = 0;
+			let isRotating = true;
+			let animationId = null;
+			
+			// 检查用户是否偏好减少动画
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			
+			// 初始化图片位置
+			function positionImages(){
+				images.forEach((img, index) => {
+					const angle = angleStep * index;
+					const x = Math.sin((angle * Math.PI) / 180) * radius;
+					const z = Math.cos((angle * Math.PI) / 180) * radius;
+					img.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${-angle}deg)`;
+				});
+			}
+			
+			// 旋转容器
+			function rotate(){
+				if(!isRotating || prefersReducedMotion) return;
+				currentAngle += 0.12; // 旋转速度（从0.3降低到0.12，速度变慢约2.5倍）
+				container.style.transform = `rotateY(${currentAngle}deg)`;
+				animationId = requestAnimationFrame(rotate);
+			}
+			
+			// Hover暂停
+			stage.addEventListener('mouseenter', () => {
+				isRotating = false;
+				if(animationId) cancelAnimationFrame(animationId);
+			});
+			
+			stage.addEventListener('mouseleave', () => {
+				if(!prefersReducedMotion){
+					isRotating = true;
+					rotate();
+				}
+			});
+			
+			// 点击图片预览
+			images.forEach(img => {
+				img.addEventListener('click', (e) => {
+					e.stopPropagation();
+					previewImg.src = img.src;
+					previewImg.alt = img.alt;
+					modal.classList.add('active');
+					isRotating = false;
+					if(animationId) cancelAnimationFrame(animationId);
+				});
+			});
+			
+			// 关闭预览
+			function closePreview(){
+				modal.classList.remove('active');
+				if(!prefersReducedMotion){
+					isRotating = true;
+					rotate();
+				}
+			}
+			
+			closeBtn.addEventListener('click', closePreview);
+			modal.addEventListener('click', (e) => {
+				if(e.target === modal) closePreview();
+			});
+			
+			// ESC键关闭
+			document.addEventListener('keydown', (e) => {
+				if(e.key === 'Escape' && modal.classList.contains('active')){
+					closePreview();
+				}
+			});
+			
+			// 初始化
+			positionImages();
+			if(!prefersReducedMotion){
+				rotate();
+			}
+		})();
+	</script>
+</body>
+</html>

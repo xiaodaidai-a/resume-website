@@ -1,0 +1,1565 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>教育背景 - ZhaoXinYu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f3f5fb;
+      --bg-soft: #ffffff;
+      --bg-card: #ffffff;
+      --accent: #ff7b5c;
+      --accent-soft: rgba(255, 123, 92, 0.18);
+      --text-main: #122033;
+      --text-sub: #6b7a92;
+      --border-soft: rgba(15, 27, 47, 0.06);
+      --shadow-soft: 0 14px 40px rgba(20, 40, 80, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top, #d9e1f3 0, var(--bg) 45%, #c8d1e3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1320px;
+      padding: 24px 24px 60px;
+    }
+
+    /* ===== 顶部导航（与主页一致风格） ===== */
+    .top-nav {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffffff, #e8edf6);
+      border: 1px solid rgba(15, 27, 47, 0.06);
+      box-shadow: 0 18px 40px rgba(20, 40, 80, 0.12);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      gap: 16px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .logo-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #ffe0cf, #ff8f70);
+      box-shadow: 0 0 16px rgba(255, 143, 112, 0.6);
+    }
+    .nav-title { font-weight: 600; font-size: 16px; letter-spacing: 0.05em; color: #1b2840; }
+
+    .nav-center { display: flex; gap: 28px; font-size: 14px; }
+    .nav-link {
+      position: relative;
+      color: var(--text-sub);
+      text-decoration: none;
+      padding: 4px 2px 6px;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text-main); }
+    .nav-link.active { color: var(--text-main); font-weight: 600; }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -8px;
+      width: 44px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(255, 143, 112, 0.5);
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(20, 40, 80, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 16px;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .icon-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 10px var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .toggle {
+      width: 50px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 27, 47, 0.08);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(135deg, #ffffff, #e8edf6);
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .toggle-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #f8fbff, #9dc4ff);
+      box-shadow: 0 0 14px rgba(157, 196, 255, 0.9);
+      transform: translateX(22px);
+    }
+
+    /* ===== 主体布局：改为单列 ===== */
+    .layout {
+      display: block;
+      margin-top: 28px;
+    }
+
+    /* ===== 左侧信息卡（已删除，保留样式以防报错但设为 display: none） ===== */
+    .profile-card {
+      display: none;
+    }
+    .avatar-wrap { display: none; }
+    .avatar { display: none; }
+    .avatar img { display: none; }
+    .name { display: none; }
+    .tagline { display: none; }
+    .divider { display: none; }
+
+    .profile-info {
+      display: none;
+    }
+    .profile-info strong { display: none; }
+
+    .quick-actions {
+      display: none;
+    }
+    .qbtn {
+      display: none;
+    }
+    .qbtn:hover {
+      display: none;
+    }
+    /* 激活态：橙色渐变背景 */
+    .qbtn.active {
+      display: none;
+    }
+    .qbtn.active:hover {
+      display: none;
+    }
+    .muted { color: var(--text-sub); font-size: 13px; line-height: 1.7; }
+
+    /* ===== 右侧主卡：单列布局，宽度100% ===== */
+    .content-card {
+      background: var(--bg-soft);
+      border-radius: 26px;
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      width: 100%; /* 单列布局，占满容器宽度 */
+    }
+
+    .progress {
+      position: sticky;
+      top: 74px;
+      z-index: 20;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(15, 27, 47, 0.06);
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 143, 112, 0.35), rgba(255, 123, 92, 1));
+      border-radius: 0 999px 999px 0;
+      box-shadow: 0 0 14px rgba(255, 143, 112, 0.35);
+    }
+
+    /* ===== 页面标题（与获奖情况样式一致）===== */
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      margin-top: 30px;
+      letter-spacing: 0.05em;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    /* 标题装饰线 */
+    .section-title::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -12px;
+      width: 80px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    
+    /* 副标题 */
+    .section-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 24px; /* 调整为24px，为新卡片留出空间 */
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== 教育经历介绍卡片（时间轴内嵌版本）===== */
+    .edu-intro {
+      padding: 0 26px;
+      margin-bottom: 20px;
+    }
+
+    /* 学校卡片 - 三栏布局：时间轴 + 照片 + 文字 */
+    .edu-card--timeline {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 160px 300px 1fr;
+      gap: 18px;
+      align-items: start;
+      background: linear-gradient(145deg, #ffffff 0%, #f8f9fc 100%);
+      border-radius: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 14px 30px rgba(20, 40, 80, 0.12);
+      padding: 40px 32px;
+      overflow: visible;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    
+    /* 顶部橙色线 - 完整覆盖卡片宽度 */
+    .edu-card--timeline::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 20px 20px 0 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 底部橙色线 - 完整覆盖卡片宽度 */
+    .edu-card--timeline::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 0 0 20px 20px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .edu-card--timeline:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(20, 40, 80, 0.18);
+      border-color: var(--accent-soft);
+    }
+
+    /* 左栏：时间轴（在卡片内部） */
+    .edu-timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 90px;
+      align-self: stretch;
+    }
+
+    /* 时间轴节点圆点 */
+    .edu-timeline-dot {
+      position: relative;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255, 123, 92, 0.2),
+                  0 0 16px rgba(255, 123, 92, 0.5);
+      margin-bottom: 14px;
+      transition: all 0.3s ease;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    /* 时间文本 */
+    .edu-timeline-time {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hover 时增强时间轴圆点光晕 */
+    .edu-card--timeline:hover .edu-timeline-dot {
+      box-shadow: 0 0 0 8px rgba(255, 123, 92, 0.25),
+                  0 0 20px rgba(255, 123, 92, 0.6);
+      transform: scale(1.1);
+    }
+
+    /* 中栏：学校照片 */
+    .edu-media {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(20, 40, 80, 0.12);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      align-self: start;
+    }
+
+    .edu-card--timeline:hover .edu-media {
+      transform: scale(1.02);
+      box-shadow: 0 12px 32px rgba(20, 40, 80, 0.16);
+    }
+
+    /* 图片高光效果 */
+    .edu-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.15) 0%, 
+        transparent 50%);
+      pointer-events: none;
+    }
+
+    .edu-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 220px;
+    }
+
+    /* 右栏：学校信息区 */
+    .edu-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      min-width: 280px;
+      align-self: center;
+    }
+
+    /* 隐藏不需要的元素 */
+    .edu-header {
+      display: none;
+    }
+    
+    .edu-badge {
+      display: none;
+    }
+    
+    .edu-meta {
+      display: none;
+    }
+    
+    .edu-desc {
+      display: none;
+    }
+    
+    .edu-tags {
+      display: none;
+    }
+
+    /* 学校名称 - 标题级 */
+    .edu-school {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+      margin: 0;
+      line-height: 1.2;
+      position: relative;
+      padding-left: 18px;
+    }
+    
+    /* 学校名称前的装饰圆点 */
+    .edu-school::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 123, 92, 0.5);
+    }
+
+    /* 专业名称 - 副标题级 */
+    .edu-major {
+      font-size: 20px;
+      font-weight: 600;
+      color: #3a4a5f;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+      margin: 0;
+      position: relative;
+    }
+
+    /* 响应式：中等屏幕 - 保持三栏但缩小间距 */
+    @media (max-width: 1060px) {
+      .edu-card--timeline {
+        grid-template-columns: 140px 260px 1fr;
+        gap: 16px;
+        padding: 36px 28px;
+      }
+
+      .edu-timeline::before {
+        top: -36px;
+        bottom: -36px;
+      }
+
+      .edu-media img {
+        min-height: 200px;
+      }
+      
+      .edu-info {
+        min-width: 240px;
+      }
+      
+      .edu-school {
+        font-size: 24px;
+      }
+      
+      .edu-major {
+        font-size: 18px;
+      }
+    }
+
+    /* 响应式：移动端 - 改为上下布局 */
+    @media (max-width: 720px) {
+      .edu-intro {
+        padding: 0 20px;
+        margin-bottom: 16px;
+      }
+
+      .edu-card--timeline {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 28px 22px;
+      }
+
+      /* 移动端时间轴改为横向顶部 */
+      .edu-timeline {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        align-self: auto;
+      }
+
+      .edu-timeline::before {
+        display: none;
+      }
+
+      .edu-timeline-dot {
+        margin-bottom: 0;
+      }
+
+      .edu-timeline-time {
+        text-align: left;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .edu-media img {
+        min-height: 180px;
+      }
+
+      .edu-info {
+        min-width: 0;
+      }
+
+      .edu-school {
+        font-size: 22px;
+        padding-left: 16px;
+      }
+      
+      .edu-school::before {
+        width: 6px;
+        height: 6px;
+      }
+
+      .edu-major {
+        font-size: 18px;
+      }
+    }
+
+    /* 尊重用户的减少动画偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .edu-card--timeline,
+      .edu-media {
+        transition: none;
+      }
+    }
+
+    /* ===== 旧的 edu-hero 样式（已弃用，保留以防需要）===== */
+    .edu-hero {
+      display: none; /* 隐藏旧的hero区域 */
+    }
+
+    .section { padding: 0 26px 26px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 20px 0 12px;
+    }
+    .section-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #1b283d;
+    }
+    .section-head span {
+      font-size: 12px;
+      color: var(--text-sub);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .stats-row {
+      margin-top: 18px; /* 微调：与教育经历卡片保持协调间距 */
+      padding: 0 26px 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      z-index: 5;
+      position: relative;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(15, 27, 47, 0.06);
+      box-shadow: 0 14px 30px rgba(20, 40, 80, 0.12);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 143, 112, 0.26), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 18px;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(20, 40, 80, 0.18);
+      border-color: var(--accent-soft);
+    }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-kpi { font-size: 26px; font-weight: 800; letter-spacing: 0.04em; }
+    .stat-kpi small { font-size: 14px; color: var(--accent); margin-left: 4px; }
+    .stat-label { margin-top: 8px; font-size: 12px; color: var(--text-sub); line-height: 1.35; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+    
+    /* 单列布局 - 用于能力摘要 */
+    .grid-1 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      border: 1px solid rgba(15, 27, 47, 0.06);
+      box-shadow: 0 10px 26px rgba(20, 40, 80, 0.10);
+      padding: 18px 18px 18px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 16px;
+      border-left: 1px dashed rgba(15, 27, 47, 0.14);
+      margin-top: 6px;
+    }
+    .t-item { position: relative; padding-left: 18px; padding-bottom: 16px; }
+    .t-dot {
+      position: absolute;
+      left: -9px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255, 143, 112, 0.2);
+    }
+    .t-time { font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
+    .t-title { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+    .t-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .pill {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 123, 92, 0.10);
+      border: 1px solid rgba(255, 123, 92, 0.18);
+      color: #7a3a2d;
+    }
+    .t-bullets { padding-left: 18px; color: var(--text-sub); font-size: 13px; line-height: 1.7; }
+    .t-bullets li { margin: 6px 0; }
+
+    .bars { display: grid; gap: 12px; margin-top: 8px; }
+    .bar-row { 
+      display: grid; 
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .bar-row:hover,
+    .bar-row:focus {
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .bar-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    .bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .bar-top b { font-size: 13px; }
+    .bar-top span { font-size: 12px; color: var(--text-sub); }
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 27, 47, 0.06);
+      overflow: hidden;
+      border: 1px solid rgba(15, 27, 47, 0.06);
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%; /* 初始状态为0% */
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(157, 196, 255, 0.6), rgba(255, 123, 92, 0.95));
+      box-shadow: 0 0 12px rgba(255, 143, 112, 0.35);
+      transition: width 0.8s ease;
+    }
+    
+    /* 尊重用户的减少动画偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .bar > i {
+        transition: none;
+      }
+      .bar-row {
+        transition: none;
+      }
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .chip {
+      user-select: none;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 27, 47, 0.10);
+      background: #ffffff;
+      color: var(--text-sub);
+      transition: all 0.16s ease;
+    }
+    .chip:hover {
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 10px var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .chip.active {
+      color: #1b283d;
+      border-color: rgba(255, 123, 92, 0.35);
+      background: rgba(255, 123, 92, 0.12);
+    }
+    .course-list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .course {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 27, 47, 0.08);
+      background: linear-gradient(145deg, #ffffff, #f7f8fc);
+      color: #2b3a55;
+      white-space: nowrap;
+    }
+    .course small { color: var(--text-sub); margin-left: 6px; }
+    .course[hidden] { display: none !important; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .mini {
+      padding: 14px 14px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(15, 27, 47, 0.06);
+      background: #ffffff;
+      box-shadow: 0 10px 24px rgba(20, 40, 80, 0.10);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .mini:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(20, 40, 80, 0.14);
+      border-color: var(--accent-soft);
+    }
+    .mini h4 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini p { font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+    .mini .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(157, 196, 255, 0.22);
+      border: 1px solid rgba(157, 196, 255, 0.35);
+      color: #2b3a55;
+    }
+
+    dialog {
+      border: none;
+      border-radius: 18px;
+      padding: 0;
+      width: min(760px, 92vw);
+      box-shadow: 0 26px 80px rgba(20, 40, 80, 0.25);
+      overflow: hidden;
+    }
+    dialog::backdrop {
+      background: rgba(10, 18, 33, 0.45);
+      backdrop-filter: blur(3px);
+    }
+    .dlg-head {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #ffffff, #eef2fb);
+      border-bottom: 1px solid rgba(15, 27, 47, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dlg-title { font-weight: 800; color: #1b283d; }
+    .dlg-close {
+      border: 1px solid rgba(15, 27, 47, 0.10);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+    .dlg-close:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(20, 40, 80, 0.12);
+      border-color: var(--accent-soft);
+    }
+    .dlg-body { padding: 16px; background: #ffffff; }
+    .transcript {
+      border: 1px dashed rgba(15, 27, 47, 0.14);
+      border-radius: 14px;
+      padding: 14px;
+      background: linear-gradient(145deg, #ffffff, #f7f8fc);
+      color: var(--text-sub);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .transcript table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .transcript th, .transcript td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(15, 27, 47, 0.06);
+      font-size: 13px;
+      vertical-align: top;
+    }
+    .transcript th {
+      color: #1b283d;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }                                                                                                    
+
+    .footer {
+      padding: 16px 26px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text-sub);
+      font-size: 12px;
+    }
+    .footer a {
+      text-decoration: none;
+      color: #1b283d;
+      border: 1px solid rgba(15, 27, 47, 0.10);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+    }
+    .footer a:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 10px var(--accent-soft);
+    }
+
+    @media (max-width: 1060px) {
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 960px) {
+      /* 单列布局，无需额外调整 */
+    }
+    @media (max-width: 720px) {
+      .page { padding: 16px 16px 40px; }
+      .nav-center { display: none; }
+      .stats-row { margin-top: 0; padding: 0 20px 14px; gap: 12px; }
+      .section { padding: 0 20px 20px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .section-title { font-size: 22px; } /* 移动端标题字号 */
+    }
+
+    /* ===== 校内项目：3张大卡片布局 ===== */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 48px rgba(20, 40, 80, 0.16);
+      border-color: var(--accent-soft);
+    }
+
+    .project-card:hover::after {
+      opacity: 0.6;
+    }
+
+    .project-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .project-category {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-link {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-size: 14px;
+    }
+
+    .project-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-year {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .project-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px 0;
+    }
+
+    .project-points li {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      padding-left: 18px;
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .project-points li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(157, 196, 255, 0.22);
+      border: 1px solid rgba(157, 196, 255, 0.35);
+      color: #2b3a55;
+    }
+
+    /* 响应式 */
+    @media (max-width: 1060px) {
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .project-card {
+        padding: 20px;
+      }
+    }
+
+    /* 尊重用户的减少动画偏好 */
+    @media (prefers-reduced-motion: reduce) {
+      .project-card,
+      .project-link {
+        transition: none;
+      }
+      
+      .project-card::after {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="logo-dot"></div>
+        <div class="nav-title">ZhaoXinYu · 教育背景</div>
+      </div>
+
+      <nav class="nav-center">
+        <a href="/index.html#home" class="nav-link">信息简介</a>
+        <a href="background.html" class="nav-link active">教育背景</a>
+        <a href="experience.html" class="nav-link">项目简历</a>
+        <a href="award.html" class="nav-link">获奖情况</a>
+        <a href="technology.html" class="nav-link">技术展示</a>
+        <a href="relate.html" class="nav-link">联系我</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" title="返回主页" id="goHome" aria-label="返回主页">↩</button>
+        <button class="icon-btn" title="成绩单预览" id="openTranscript" aria-label="成绩单预览">📄</button>
+        <div class="toggle" title="固定亮色主题"><div class="toggle-thumb"></div></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- 左侧资料卡已删除，改为单列布局 -->
+
+      <section class="content-card">
+        <div class="progress"><i id="progressBar"></i></div>
+
+        <!-- 页面标题（与获奖情况样式一致）-->
+        <h1 class="section-title">教育经历与课程体系</h1>
+        <p class="section-subtitle">EDUCATION BACKGROUND</p>
+
+        <!-- ===== 教育经历介绍卡片（时间轴内嵌版本）===== -->
+        <div class="edu-intro">
+          <div class="edu-card--timeline">
+            <!-- 左：时间轴 -->
+            <div class="edu-timeline">
+              <div class="edu-timeline-dot"></div>
+              <div class="edu-timeline-time">2021.09<br>-<br>2025.06</div>
+            </div>
+
+            <!-- 中：学校照片 -->
+            <div class="edu-media">
+              <img src="../images/shcool.jpg" alt="学校">
+            </div>
+
+            <!-- 右：学校信息 -->
+            <div class="edu-info">
+              <h3 class="edu-school">大连海洋大学</h3>
+              <div class="edu-major">数据科学与大数据技术</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row" id="overview">
+          <article class="stat-card" data-target="3.7" data-decimals="1">
+            <div class="stat-kpi"><span class="stat-num">0</span><small>/4.0</small></div>
+            <div class="stat-label">学业绩点</div>
+          </article>
+          <article class="stat-card" data-target="32" data-decimals="0">
+            <div class="stat-kpi"><span class="stat-num">0</span><small>+</small></div>
+            <div class="stat-label">完成核心课程与训练</div>
+          </article>
+          <article class="stat-card" data-target="8" data-decimals="0">
+            <div class="stat-kpi"><span class="stat-num">0</span><small>+</small></div>
+            <div class="stat-label">课程项目报告产出</div>
+          </article>
+          <article class="stat-card" data-target="6" data-decimals="0">
+            <div class="stat-kpi"><span class="stat-num">0</span><small>+</small></div>
+            <div class="stat-label">证书荣誉数量</div>
+          </article>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3 id="timeline">能力摘要</h3>
+            <span>Skills</span>
+          </div>
+
+          <!-- 单列布局，只保留能力摘要 -->
+          <div class="grid-1">
+            <div class="card">
+              <div class="card-title">
+                <span>教育经历</span>
+                <button class="qbtn" style="padding:8px 12px;border-radius:12px;" id="openTranscript2" type="button">📄 成绩单</button>
+              </div>
+
+              <div class="timeline">
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time">2021.09 - 2025.06（示例：按实际修改）</div>
+                  <div class="t-title">大连海洋大学 · 数据科学与大数据技术</div>
+                  <div class="t-meta">
+                    <span class="pill">核心：统计 / 数据库 / 分布式</span>
+                    <span class="pill">方向：数据分析 / 数据挖掘</span>
+                    <span class="pill">产出：报告 + 项目</span>
+                  </div>
+                  <ul class="t-bullets">
+                    <li>建立“数据 → 指标 → 洞察 → 建议”的分析链路，能把业务问题转成可衡量的指标体系。</li>
+                    <li>完成数据采集与预处理、建模与可视化训练，沉淀复用模板（SQL/Notebook/看板）。</li>
+                  </ul>
+                </div>
+
+                <div class="t-item">
+                  <div class="t-dot"></div>
+                  <div class="t-time">基础阶段（可按实际填写）</div>
+                  <div class="t-title">数学与计算机基础强化</div>
+                  <div class="t-meta">
+                    <span class="pill">数学：高数 / 概率</span>
+                    <span class="pill">计算机：数据结构</span>
+                    <span class="pill">编程：Python / SQL</span>
+                  </div>
+                  <ul class="t-bullets">
+                    <li>以数理统计与算法思维为底座，为后续数据建模与工程化处理打基础。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span>能力摘要（可按实际调整）</span>
+                <span style="font-size:12px;color:var(--text-sub);">Skills</span>
+              </div>
+
+              <div class="muted">
+                把课程学习落实到“能解决的问题”：从数据抽取到指标体系、从清洗到建模、从分析到表达。
+              </div>
+
+              <div class="bars" id="skillBars" style="margin-top:12px;">
+                <div class="bar-row" data-value="82">
+                  <div class="bar-top"><b>SQL · 指标与取数</b><span>熟练</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="bar-row" data-value="78">
+                  <div class="bar-top"><b>Python · 清洗与分析</b><span>熟练</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="bar-row" data-value="70">
+                  <div class="bar-top"><b>统计基础 · 假设检验</b><span>良好</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="bar-row" data-value="66">
+                  <div class="bar-top"><b>数据工程 · ETL/分布式</b><span>良好</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="bar-row" data-value="74">
+                  <div class="bar-top"><b>可视化 · 报告表达</b><span>熟练</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3 id="courses">课程体系</h3>
+            <span>Curriculum</span>
+          </div>
+
+          <div class="card">
+            <div class="muted">
+              建议把课程按“基础 → 数据工程 → 分析建模 → 实战”组织；面试时更容易讲清学习路径。
+            </div>
+
+            <div class="chips" id="courseChips" aria-label="课程分类筛选">
+              <button class="chip active" data-filter="all" type="button">全部</button>
+              <button class="chip" data-filter="math" type="button">数学基础</button>
+              <button class="chip" data-filter="cs" type="button">计算机基础</button>
+              <button class="chip" data-filter="db" type="button">数据库/工程</button>
+              <button class="chip" data-filter="ml" type="button">分析/建模</button>
+              <button class="chip" data-filter="practice" type="button">实践/综合</button>
+            </div>
+
+            <div class="course-list" id="courseList">
+              <span class="course" data-cat="math">高等数学</span>
+              <span class="course" data-cat="math">概率论与随机过程</span>
+              <span class="course" data-cat="math">离散数学</span>
+              <span class="course" data-cat="math">数学分析</span>
+
+              <span class="course" data-cat="cs">数据结构</span>
+              <span class="course" data-cat="cs">大学物理</span>
+              <span class="course" data-cat="cs">科学计算与数学建模</span>
+
+              <span class="course" data-cat="db">数据库原理</span>
+              <span class="course" data-cat="db">大规模分布式系统</span>
+              <span class="course" data-cat="db">大数据开发技术</span>
+              <span class="course" data-cat="db">数据采集与数据预处理技术</span>
+
+              <span class="course" data-cat="ml">数据分析与可视化 <small>（可补充）</small></span>
+              <span class="course" data-cat="ml">统计学习/机器学习 <small>（可补充）</small></span>
+
+              <span class="course" data-cat="practice">课程设计/综合实训 <small>（可填写项目名）</small></span>
+              <span class="course" data-cat="practice">毕业设计 <small>（可填写题目）</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <h3 id="projects">校内项目</h3>
+            <span>Projects</span>
+          </div>
+
+          <div class="muted">
+            围绕三大板块沉淀课程项目：业务分析与增长 / 数据工程与建模 / 数据库与表达交付。每个项目均包含方法论与可复用产出（SQL/脚本/Notebook/文档/看板）。
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-head">
+                <div class="project-category">业务分析与增长</div>
+                <a href="#" class="project-link" aria-label="查看项目详情">↗</a>
+              </div>
+              <div class="project-year">2024</div>
+              <h4 class="project-title">用户行为分析与增长策略</h4>
+              <ul class="project-points">
+                <li>搭建"漏斗-留存-转化"指标体系，用 SQL 分层取数校验，输出分析结论与优化建议</li>
+                <li>围绕活动/改版目标设计 A/B 实验与评估指标，完成样本划分与显著性检验</li>
+                <li>沉淀复盘模板与结论卡片，支持可复用评估与持续追踪</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">SQL</span>
+                <span class="project-tag">漏斗/留存</span>
+                <span class="project-tag">A/B Test</span>
+                <span class="project-tag">指标体系</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-head">
+                <div class="project-category">数据工程与治理</div>
+                <a href="#" class="project-link" aria-label="查看项目详情">↗</a>
+              </div>
+              <div class="project-year">2023</div>
+              <h4 class="project-title">数据质量治理与 ETL 流程</h4>
+              <ul class="project-points">
+                <li>对缺失、异常、重复与口径不一致问题进行规则化处理，输出可复用清洗脚本</li>
+                <li>构建时间窗口与统计聚合特征，完成编码与标准化，产出 Notebook 模板</li>
+                <li>完成数据质量检查清单与 ETL 工程化流程，提升数据可用性与一致性</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">数据质量</span>
+                <span class="project-tag">特征工程</span>
+                <span class="project-tag">ETL</span>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div class="project-head">
+                <div class="project-category">建模与表达交付</div>
+                <a href="#" class="project-link" aria-label="查看项目详情">↗</a>
+              </div>
+              <div class="project-year">2025</div>
+              <h4 class="project-title">数据库建模与可视化看板</h4>
+              <ul class="project-points">
+                <li>完成需求分析、ER 建模与表结构设计，针对核心查询进行索引策略与优化</li>
+                <li>将核心指标与业务问题映射到可视化视图，搭建可复用的图表与报表结构</li>
+                <li>输出周报/看板模板与设计文档，支持持续追踪与对比分析</li>
+              </ul>
+              <div class="project-tags">
+                <span class="project-tag">MySQL</span>
+                <span class="project-tag">ER 建模</span>
+                <span class="project-tag">Dashboard</span>
+                <span class="project-tag">可视化</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div>© ZhaoXinYu · Education Page</div>
+          <a href="#overview">返回顶部</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="transcriptDialog" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <div class="dlg-title" id="dlgTitle">成绩单 / 课程清单（示例）</div>
+      <button class="dlg-close" id="closeTranscript" type="button">关闭</button>
+    </div>
+    <div class="dlg-body">
+      <div class="transcript">
+        这里提供一个“可替换的模板”。你可以把课程与成绩粘贴成表格；没有成绩也可以改成“课程亮点/项目产出”。
+        <table>
+          <thead>
+            <tr>
+              <th>课程</th>
+              <th>要点</th>
+              <th>成绩</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>数据库原理</td>
+              <td>ER 建模、范式、索引与查询优化</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>概率论与随机过程</td>
+              <td>分布、估计、假设检验的统计基础</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>大数据开发技术</td>
+              <td>批处理/流处理基础、工程化思维</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    const progressBar = document.getElementById("progressBar");
+    const statCards = document.querySelectorAll(".stat-card");
+    const transcriptDialog = document.getElementById("transcriptDialog");
+
+    document.getElementById("goHome")?.addEventListener("click", () => {
+      location.href = "主页改2.html#projects";
+    });
+
+    const quickActionBtns = document.querySelectorAll(".quick-actions .qbtn");
+    
+    function activateButton(activeBtn) {
+      if (!activeBtn) return; // 防止元素不存在时报错
+      quickActionBtns.forEach((btn) => btn.classList.remove("active"));
+      activeBtn.classList.add("active");
+    }
+    
+    function getActiveButtonByHash() {
+      const hash = window.location.hash;
+      if (!hash || quickActionBtns.length === 0) return null;
+      for (const btn of quickActionBtns) {
+        if (btn.getAttribute("data-jump") === hash) return btn;
+      }
+      return quickActionBtns[0] || null;
+    }
+    
+    // 只在按钮存在时初始化激活态
+    if (quickActionBtns.length > 0) {
+      const initialBtn = getActiveButtonByHash();
+      if (initialBtn) activateButton(initialBtn);
+    }
+    
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const selector = btn.getAttribute("data-jump");
+        const target = selector ? document.querySelector(selector) : null;
+        if (!target) return;
+        
+        // 只在快捷按钮存在时处理激活态
+        if (btn.classList.contains("qbtn") && btn.closest(".quick-actions") && quickActionBtns.length > 0) {
+          activateButton(btn);
+        }
+        
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - 90,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href") || "";
+        if (!href.startsWith("#")) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - 90,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    function updateProgress() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const v = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, v))}%`;
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    let statsStarted = false;
+    function animateNumber(el, target, decimals) {
+      const duration = 900;
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = target * eased;
+        el.textContent = value.toFixed(decimals);
+        if (t < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function startCountUp() {
+      if (statsStarted) return;
+      statsStarted = true;
+      statCards.forEach((card) => {
+        const target = Number(card.dataset.target || "0");
+        const decimals = Number(card.dataset.decimals || "0");
+        const numEl = card.querySelector(".stat-num");
+        if (!numEl) return;
+        animateNumber(numEl, target, decimals);
+      });
+    }
+
+    const statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) startCountUp();
+      },
+      { threshold: 0.25 }
+    );
+    if (statCards.length) statsObserver.observe(statCards[0]);
+
+    // ========= 进度条hover/focus动画（替代IntersectionObserver）=========
+    const bars = document.querySelectorAll("#skillBars .bar-row");
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    bars.forEach((row) => {
+      const fill = row.querySelector(".bar > i");
+      if (!fill) return;
+      
+      const targetValue = Math.max(0, Math.min(100, Number(row.dataset.value || "0")));
+      
+      // 动画函数
+      function animateBar() {
+        if (prefersReducedMotion) {
+          // 如果用户偏好减少动画，直接设置到目标值
+          fill.style.width = `${targetValue}%`;
+        } else {
+          // 先重置为0，然后在下一帧设置到目标值（触发transition）
+          fill.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              fill.style.width = `${targetValue}%`;
+            });
+          });
+        }
+      }
+      
+      // 重置函数
+      function resetBar() {
+        fill.style.width = '0%';
+      }
+      
+      // 鼠标hover事件
+      row.addEventListener('mouseenter', animateBar);
+      row.addEventListener('mouseleave', resetBar);
+      
+      // 键盘focus事件（无障碍支持）
+      row.addEventListener('focusin', animateBar);
+      row.addEventListener('focusout', resetBar);
+    });
+
+    const chips = document.querySelectorAll("#courseChips .chip");
+    const courses = document.querySelectorAll("#courseList .course");
+    function applyCourseFilter(filter) {
+      courses.forEach((c) => {
+        const cat = c.getAttribute("data-cat") || "";
+        const show = filter === "all" ? true : cat === filter;
+        c.hidden = !show;
+      });
+    }
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        applyCourseFilter(chip.dataset.filter || "all");
+      });
+    });
+    applyCourseFilter("all");
+
+    function openTranscript() {
+      if (!transcriptDialog) return;
+      if (typeof transcriptDialog.showModal === "function") transcriptDialog.showModal();
+      else transcriptDialog.setAttribute("open", "");
+    }
+    function closeTranscript() {
+      if (!transcriptDialog) return;
+      transcriptDialog.close?.();
+      transcriptDialog.removeAttribute("open");
+    }
+    document.getElementById("openTranscript")?.addEventListener("click", openTranscript);
+    document.getElementById("openTranscript2")?.addEventListener("click", openTranscript);
+    document.getElementById("closeTranscript")?.addEventListener("click", closeTranscript);
+    transcriptDialog?.addEventListener("click", (e) => {
+      const rect = transcriptDialog.getBoundingClientRect();
+      const inDialog =
+        rect.top <= e.clientY &&
+        e.clientY <= rect.bottom &&
+        rect.left <= e.clientX &&
+        e.clientX <= rect.right;
+      if (!inDialog) closeTranscript();
+    });
+  </script>
+</body>
+</html>

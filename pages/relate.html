@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>联系我 - ZhaoXinYu</title>
+  <style>
+    :root{--bg:#f3f5fb;--bg-soft:#ffffff;--accent:#ff7b5c;--text-main:#122033;--text-sub:#6b7a92}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(circle at top,#d9e1f3 0,var(--bg)45%,#c8d1e3 100%);color:var(--text-main);min-height:100vh;display:flex;justify-content:center}
+    .page{width:100%;max-width:1320px;padding:24px 24px 60px}
+
+    .top-nav{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-radius:999px;background:linear-gradient(135deg,#ffffff,#e8edf6);border:1px solid rgba(15,27,47,0.06);box-shadow:0 18px 40px rgba(20,40,80,0.12);backdrop-filter:blur(18px);position:sticky;top:16px;z-index:50}
+    .nav-left{display:flex;align-items:center;gap:10px}.logo-dot{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe0cf,#ff8f70);box-shadow:0 0 16px rgba(255,143,112,0.6)}
+    .nav-title{font-weight:600;font-size:16px;color:#1b2840}
+    .nav-center{display:flex;gap:28px;font-size:14px}
+    .nav-link{position:relative;color:var(--text-sub);text-decoration:none;padding:4px 2px 6px;transition:color .2s}
+    .nav-link:hover{color:var(--text-main)}
+    .nav-link.active{color:var(--text-main);font-weight:600}
+    .nav-right{display:flex;align-items:center;gap:16px}
+    .icon-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(20,40,80,0.12);display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--text-sub);cursor:pointer}
+
+    .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;margin-top:28px;align-items:flex-start}
+
+    .content-card{background:var(--bg-soft);border-radius:26px;border:1px solid rgba(15,27,47,0.06);box-shadow:0 14px 40px rgba(20,40,80,0.12);overflow:hidden;width:100%}
+    .section{padding:18px 26px}
+    .section h2{font-size:18px;margin-bottom:8px;color:var(--text-main)}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .contact-method{background:#fff;border-radius:12px;padding:14px;border:1px solid rgba(15,27,47,0.06);box-shadow:0 10px 26px rgba(20,40,80,0.06)}
+    .field{display:flex;flex-direction:column;margin-bottom:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(15,27,47,0.06);font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;border:none;cursor:pointer}
+
+    .info-card{background:#fff;border-radius:12px;padding:14px;border:1px solid rgba(15,27,47,0.06)}
+    .qr{width:100%;height:auto;border-radius:8px;background:linear-gradient(145deg,#fff,#f7f8fc);display:flex;align-items:center;justify-content:center;padding:18px}
+
+    @media(max-width:920px){.contact-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="logo-dot"></div>
+        <div class="nav-title">ZhaoXinYu · 联系我</div>
+      </div>
+
+      <nav class="nav-center">
+        <a href="/index.html#home" class="nav-link">信息简介</a>
+        <a href="background.html" class="nav-link">教育背景</a>
+        <a href="experience.html" class="nav-link">项目简历</a>
+        <a href="award.html" class="nav-link">获奖情况</a>
+        <a href="technology.html" class="nav-link">技术展示</a>
+        <a href="relate.html" class="nav-link active">联系我</a>
+      </nav>
+
+      <div class="nav-right">
+        <button class="icon-btn" title="GitHub">🐱</button>
+        <button class="icon-btn" title="邮件">✉️</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="content-card">
+        <div class="section" id="contact">
+          <h2>联系我</h2>
+          <p style="color:var(--text-sub)">你可以通过下面表单或直接使用邮箱联系我。把你的姓名、简短信息和联系方式留下，我会尽快回复。</p>
+
+          <div class="contact-grid">
+            <div>
+              <form action="#" onsubmit="alert('此为示例表单，实际可替换为后端接收或 mailto');return false;">
+                <div class="contact-method">
+                  <div class="field"><label>姓名</label><input type="text" name="name" placeholder="你的姓名" required></div>
+                  <div class="field"><label>邮箱</label><input type="email" name="email" placeholder="your@mail.com" required></div>
+                  <div class="field"><label>主题</label><input type="text" name="subject" placeholder="简短主题"></div>
+                  <div class="field"><label>信息</label><textarea name="message" placeholder="请留下你的信息或合作意向" required></textarea></div>
+                  <div style="display:flex;gap:10px;align-items:center"><button class="btn" type="submit">发送信息</button><a class="btn" href="mailto:example@mail.com" style="background:#fff;color:var(--text-main);border:1px solid rgba(15,27,47,0.06)">通过邮箱联系</a></div>
+                </div>
+              </form>
+            </div>
+
+            <aside class="info-card">
+              <h3 style="margin:0 0 8px">其他联系方式</h3>
+              <div class="small">工作日：9:00 - 18:00（可预约）</div>
+              <div style="margin-top:12px">微信 / QQ（示例）：可在此处放置二维码或说明如何联系。</div>
+              <div class="qr" style="margin-top:12px"><img src="../images/lainxi.jpg" alt="微信/QQ二维码" style="max-width:100%;height:auto;border-radius:8px;"></div>
+              <div style="margin-top:12px;font-size:13px;color:var(--text-sub)">也可以下载我的简历： <a href="/index.html" style="color:var(--accent)">下载 PDF</a></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
